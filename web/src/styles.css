@@ -1728,6 +1728,15 @@ button.link:focus-visible {
 .over-art .dash-top {
   margin-bottom: -84px;
 }
+/* A party notice stays below the bar; the backdrop then reaches up past it (--lift is the notice's height, set in Home). */
+.over-art .dash-notices {
+  margin-top: 84px;
+}
+.over-art .banner {
+  margin-top: calc(0px - var(--lift, 0px));
+  padding-top: calc(100px + var(--lift, 0px));
+  min-height: calc(420px + var(--lift, 0px));
+}
 .banner {
   position: relative;
   margin: 0 -32px 8px;
@@ -2192,9 +2201,9 @@ button.link:focus-visible {
 }
 .hero-art {
   position: absolute;
-  inset: -84px -32px auto;
+  inset: calc(-84px - var(--lift, 0px)) -32px auto;
   width: calc(100% + 64px);
-  height: 520px;
+  height: calc(520px + var(--lift, 0px));
 }
 .hero-art.empty {
   background: radial-gradient(ellipse at 70% 0%, rgba(90, 75, 120, 0.35), transparent 65%);
@@ -2400,13 +2409,21 @@ button.link:focus-visible {
   .over-art .dash-top {
     margin-bottom: 0;
   }
+  .over-art .dash-notices {
+    margin-top: 0;
+  }
   .banner {
     margin: 0 -16px;
     padding: 40px 16px 24px;
     min-height: 300px;
   }
+  .over-art .banner {
+    margin-top: calc(0px - var(--lift, 0px));
+    padding-top: calc(40px + var(--lift, 0px));
+    min-height: calc(300px + var(--lift, 0px));
+  }
   .hero-art {
-    inset: -150px -16px auto;
+    inset: calc(-150px - var(--lift, 0px)) -16px auto;
     width: calc(100% + 32px);
   }
   .hero {

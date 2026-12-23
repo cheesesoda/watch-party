@@ -308,6 +308,28 @@ export function Home(props: {
   const hero = !query.trim() && (movie || show || (route === "/" && browse.details));
   const mainRef = useRef<HTMLElement>(null);
   const tone = useArtTone(mainRef, !!hero);
+  // A party notice sits between the top bar and the backdrop, so the backdrop reaches up past it by its height (--lift).
+  const noticesRef = useRef<HTMLDivElement>(null);
+  const hasNotices = !!(error || started || planned);
+  useLayoutEffect(() => {
+    const main = mainRef.current;
+    const el = noticesRef.current;
+    if (!main) return;
+    if (!el) return void main.style.removeProperty("--lift");
+    const set = () => {
+      const cs = getComputedStyle(el);
+      main.style.setProperty("--lift", `${el.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    window.addEventListener("resize", set);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", set);
+      main.style.removeProperty("--lift");
+    };
+  }, [hasNotices]);
   usePageTitle(
     query.trim() ? `Search: ${query.trim()}` : movie ? movie.title : show ? show.name : route === "/" ? null : route === "/health" ? "Library health" : NAV.find(([path]) => path === route)?.[1],
   );
@@ -432,8 +454,8 @@ export function Home(props: {
           </form>
         </header>
 
-        {(error || started || planned) && (
-          <div className="dash-notices">
+        {hasNotices && (
+          <div className="dash-notices" ref={noticesRef}>
             {error && <p className="error">{error}</p>}
             {planned && (
               <div className="started">
