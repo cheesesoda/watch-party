@@ -1723,10 +1723,78 @@ button.link:focus-visible {
   flex-wrap: wrap;
   gap: 8px;
 }
+/* After Start party: a card in the bottom-right corner, so the page under it doesn't move. */
+.party-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid rgba(224, 154, 98, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.party-toast p {
+  margin: 0;
+  padding-right: 32px;
+  font-size: 14px;
+  color: rgba(238, 234, 243, 0.85);
+}
+.party-toast .party-code {
+  margin: 4px 0 14px;
+  font-size: 28px;
+  color: var(--text);
+}
+.party-toast .started-actions {
+  gap: 6px;
+}
+.party-toast .started-actions .pill {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.party-toast-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.party-toast-close:hover,
+.party-toast-close:focus-visible {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 560px) {
+  .party-toast {
+    right: 16px;
+    bottom: 16px;
+  }
+}
 
 /* Home's banner: the newest titles' backdrops taking turns, fading into the page. */
 .over-art .dash-top {
   margin-bottom: -84px;
+}
+/* A party notice stays below the bar; the backdrop then reaches up past it (--lift is the notice's height, set in Home). */
+.over-art .dash-notices {
+  margin-top: 84px;
+}
+.over-art .banner {
+  margin-top: calc(0px - var(--lift, 0px));
+  padding-top: calc(100px + var(--lift, 0px));
+  min-height: calc(420px + var(--lift, 0px));
 }
 .banner {
   position: relative;
@@ -2192,9 +2260,9 @@ button.link:focus-visible {
 }
 .hero-art {
   position: absolute;
-  inset: -84px -32px auto;
+  inset: calc(-84px - var(--lift, 0px)) -32px auto;
   width: calc(100% + 64px);
-  height: 520px;
+  height: calc(520px + var(--lift, 0px));
 }
 .hero-art.empty {
   background: radial-gradient(ellipse at 70% 0%, rgba(90, 75, 120, 0.35), transparent 65%);
@@ -2400,13 +2468,21 @@ button.link:focus-visible {
   .over-art .dash-top {
     margin-bottom: 0;
   }
+  .over-art .dash-notices {
+    margin-top: 0;
+  }
   .banner {
     margin: 0 -16px;
     padding: 40px 16px 24px;
     min-height: 300px;
   }
+  .over-art .banner {
+    margin-top: calc(0px - var(--lift, 0px));
+    padding-top: calc(40px + var(--lift, 0px));
+    min-height: calc(300px + var(--lift, 0px));
+  }
   .hero-art {
-    inset: -150px -16px auto;
+    inset: calc(-150px - var(--lift, 0px)) -16px auto;
     width: calc(100% + 32px);
   }
   .hero {
