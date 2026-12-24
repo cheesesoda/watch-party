@@ -1723,6 +1723,65 @@ button.link:focus-visible {
   flex-wrap: wrap;
   gap: 8px;
 }
+/* After Start party: a card in the bottom-right corner, so the page under it doesn't move. */
+.party-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid rgba(224, 154, 98, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.party-toast p {
+  margin: 0;
+  padding-right: 32px;
+  font-size: 14px;
+  color: rgba(238, 234, 243, 0.85);
+}
+.party-toast .party-code {
+  margin: 4px 0 14px;
+  font-size: 28px;
+  color: var(--text);
+}
+.party-toast .started-actions {
+  gap: 6px;
+}
+.party-toast .started-actions .pill {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.party-toast-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.party-toast-close:hover,
+.party-toast-close:focus-visible {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 560px) {
+  .party-toast {
+    right: 16px;
+    bottom: 16px;
+  }
+}
 
 /* Home's banner: the newest titles' backdrops taking turns, fading into the page. */
 .over-art .dash-top {

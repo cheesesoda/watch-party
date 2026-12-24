@@ -5,7 +5,7 @@ import { api, getInviteBase, imageUrl, type LibraryResponse } from "./api.ts";
 import { Banner, HomeRows, movieLink, MoviePage, MoviesPage, readPref, SearchResults, ShowPage, showLink, ShowsPage, writePref, type Browse } from "./Browse.tsx";
 import { buildCatalog } from "./catalog.ts";
 import { FindSubtitlesDialog } from "./FindSubtitles.tsx";
-import { ActivityIcon, CalendarPlusIcon, CaptionsIcon, FilmIcon, HistoryIcon, HomeIcon, ListVideoIcon, LogOutIcon, PencilIcon, RefreshIcon, SearchIcon, TvIcon, UserIcon, UsersIcon } from "./Icons.tsx";
+import { ActivityIcon, CalendarPlusIcon, CaptionsIcon, CloseIcon, FilmIcon, HistoryIcon, HomeIcon, ListVideoIcon, LogOutIcon, PencilIcon, RefreshIcon, SearchIcon, TvIcon, UserIcon, UsersIcon } from "./Icons.tsx";
 import { HealthPage, needsFixing } from "./Health.tsx";
 import { HistoryPage } from "./History.tsx";
 import { Details } from "./Library.tsx";
@@ -310,7 +310,7 @@ export function Home(props: {
   const tone = useArtTone(mainRef, !!hero);
   // A party notice sits between the top bar and the backdrop, so the backdrop reaches up past it by its height (--lift).
   const noticesRef = useRef<HTMLDivElement>(null);
-  const hasNotices = !!(error || started || planned);
+  const hasNotices = !!(error || planned);
   useLayoutEffect(() => {
     const main = mainRef.current;
     const el = noticesRef.current;
@@ -454,6 +454,30 @@ export function Home(props: {
           </form>
         </header>
 
+        {started && (
+          <div className="party-toast" role="status">
+            <button className="party-toast-close" aria-label="Dismiss" title="Dismiss" onClick={() => setStarted(null)}>
+              <CloseIcon size={18} />
+            </button>
+            <p>
+              Party ready for <strong>{started.media?.title}</strong>
+              {started.binge && `, 1 of ${started.binge.length} in a binge`}
+            </p>
+            <p className="party-code">{started.id.toUpperCase()}</p>
+            <div className="started-actions">
+              <button className="pill primary" onClick={() => navigate(`/room/${started.id}`)}>
+                Join party
+              </button>
+              <button className="pill tonal" onClick={() => copy(started.id)}>
+                {copied ? "Link copied" : "Copy link"}
+              </button>
+              <button className="pill text" onClick={() => end(started)}>
+                End party
+              </button>
+            </div>
+          </div>
+        )}
+
         {hasNotices && (
           <div className="dash-notices" ref={noticesRef}>
             {error && <p className="error">{error}</p>}
@@ -474,32 +498,6 @@ export function Home(props: {
                     <CalendarPlusIcon size={18} /> Add to calendar
                   </button>
                   <button className="pill text" onClick={() => setPlanned(null)}>
-                    Dismiss
-                  </button>
-                </div>
-              </div>
-            )}
-            {started && (
-              <div className="started">
-                <div>
-                  <p>
-                    Party ready for <strong>{started.media?.title}</strong>
-                    {started.binge && `, the first of ${started.binge.length} in this binge`}. Share the code or the invite link, then join when you're
-                    ready to watch.
-                  </p>
-                  <p className="party-code">{started.id.toUpperCase()}</p>
-                </div>
-                <div className="started-actions">
-                  <button className="pill primary" onClick={() => navigate(`/room/${started.id}`)}>
-                    Join party
-                  </button>
-                  <button className="pill tonal" onClick={() => copy(started.id)}>
-                    {copied ? "Link copied" : "Copy invite link"}
-                  </button>
-                  <button className="pill text" onClick={() => end(started)}>
-                    End party
-                  </button>
-                  <button className="pill text" onClick={() => setStarted(null)}>
                     Dismiss
                   </button>
                 </div>
